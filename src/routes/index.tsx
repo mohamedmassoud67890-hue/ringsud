@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PenLine } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PostCard } from "@/components/post-card";
 import { Shell } from "@/components/shell";
@@ -17,6 +18,7 @@ function Home() {
   const [error, setError] = useState("");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(
     () =>
@@ -42,6 +44,7 @@ function Home() {
     try {
       await publishPost(text, user.uid, user.displayName || "Auteur");
       setText("");
+      setOpen(false);
     } catch (err) {
       setError(explain(err, "Publication impossible"));
     } finally {
@@ -53,7 +56,8 @@ function Home() {
     <Shell>
       <p className="mb-5 text-sm text-muted">Publiez, et le monde lit votre message. Texte seulement.</p>
       {!ready ? null : user ? (
-        <form onSubmit={submit} className="mb-6 rounded-card border border-line bg-surface p-4">
+        open ? (
+        <form onSubmit={submit} className="mb-6 rounded-xl border border-line bg-surface p-4">
           <label className="sr-only" htmlFor="composer">
             Votre message
           </label>
@@ -63,7 +67,7 @@ function Home() {
             onChange={(e) => setText(e.target.value)}
             maxLength={400}
             rows={3}
-            placeholder="Écrire un message..."
+            placeholder="Partagez une pensée... (400 chars max)"
             className="w-full resize-none bg-transparent text-lg outline-none"
           />
           <div className="mt-2 flex items-center justify-between gap-3">
@@ -71,12 +75,22 @@ function Home() {
             <button
               type="submit"
               disabled={busy || !text.trim()}
-              className="min-h-11 rounded-full bg-accent px-5 text-accent-ink disabled:opacity-50"
+              className="min-h-11 rounded-lg bg-accent px-5 text-accent-ink disabled:opacity-50"
             >
               {busy ? "Publication…" : "Publier"}
             </button>
           </div>
         </form>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="mb-6 flex min-h-11 w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 text-muted"
+          >
+            <PenLine className="h-5 w-5" />
+            Publier un message
+          </button>
+        )
       ) : (
         <p className="mb-6 rounded-card border border-dashed border-line p-4 text-sm text-muted">
           Connectez-vous pour publier. La lecture est ouverte à tous.

@@ -3,14 +3,14 @@
 
 @theme {
   --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
-  --font-display: "Fraunces", "IBM Plex Sans", serif;
-  --color-bg: #f3eee4;
-  --color-surface: #fffdf8;
-  --color-ink: #1c1915;
-  --color-muted: #6f675c;
-  --color-line: #e4dccf;
-  --color-accent: #9a3412;
-  --color-accent-ink: #fff7ed;
+  --font-display: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --color-bg: #F3F5F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #1F2328;
+  --color-muted: #6B7280;
+  --color-line: #DCE2E8;
+  --color-accent: #0078D4;
+  --color-accent-ink: #FFFFFF;
   --radius-card: 1.25rem;
 }
 
