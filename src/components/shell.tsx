@@ -12,6 +12,10 @@ const titles: Record<string, string> = {
   "/profile": "Profil",
   "/login": "Connexion",
   "/register": "Inscription",
+  "/about": "À propos",
+  "/terms": "Conditions",
+  "/privacy": "Politique",
+  "/contact": "Contact",
 };
 
 export function initials(name: string) {
@@ -130,6 +134,22 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </aside>
       </div>
+      <footer className="border-t border-line">
+        <nav className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 py-4 text-sm text-muted">
+          <Link to="/about" className="hover:text-ink">
+            À propos
+          </Link>
+          <Link to="/terms" className="hover:text-ink">
+            Conditions
+          </Link>
+          <Link to="/privacy" className="hover:text-ink">
+            Politique d'utilisation
+          </Link>
+          <Link to="/contact" className="hover:text-ink">
+            Contact
+          </Link>
+        </nav>
+      </footer>
     </div>
   );
 }
