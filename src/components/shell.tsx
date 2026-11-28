@@ -2,6 +2,8 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { signOut } from "firebase/auth";
 import { Home, LogOut, TrendingUp, User } from "lucide-react";
 import type { ReactNode } from "react";
+import { AdSlot } from "@/components/ad-slot";
+import { sidebarAds } from "@/lib/ads";
 import { firebaseReady } from "@/lib/firebase";
 import { useSession } from "@/lib/use-session";
 
@@ -112,16 +114,19 @@ export function Shell({ children }: { children: ReactNode }) {
         </aside>
         <main className="min-w-0 max-w-xl flex-1">{children}</main>
         <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-20 rounded-xl border border-line bg-surface/60 p-4">
-            <p className="mb-3 font-bold text-ink">Membres Populaires</p>
-            <div className="flex flex-col gap-3">
-              {["Amina F.", "Thomas L.", "Chloe R."].map((m) => (
-                <div key={m} className="flex items-center gap-3 text-sm">
-                  <Avatar name={m} />
-                  <span className="truncate">{m}</span>
-                </div>
-              ))}
+          <div className="sticky top-20 flex flex-col gap-4">
+            <div className="rounded-xl border border-line bg-surface/60 p-4">
+              <p className="mb-3 font-bold text-ink">Membres Populaires</p>
+              <div className="flex flex-col gap-3">
+                {["Amina F.", "Thomas L.", "Chloe R."].map((m) => (
+                  <div key={m} className="flex items-center gap-3 text-sm">
+                    <Avatar name={m} />
+                    <span className="truncate">{m}</span>
+                  </div>
+                ))}
+              </div>
             </div>
+            <AdSlot ads={sidebarAds} />
           </div>
         </aside>
       </div>
