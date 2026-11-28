@@ -40,9 +40,8 @@ export function PostCard({
   const [gemError, setGemError] = useState("");
 
   useEffect(() => {
-    if (!uid || uid === post.authorId) return;
     countView(post.id).catch(() => {});
-  }, [post.id, post.authorId, uid]);
+  }, [post.id]);
 
   const liked = uid ? post.gemBy.includes(uid) : false;
 
