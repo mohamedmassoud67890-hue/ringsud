@@ -21,6 +21,24 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Ensure hosting index.html
+        run: |
+          set -euo pipefail
+          echo "---- index.html ----"
+          find . -name 'index.html' -not -path './node_modules/*' -not -path './.git/*'
+          mkdir -p .output/public
+          if [ -d dist/client ]; then
+            cp -a dist/client/. .output/public/
+          fi
+          if [ ! -f .output/public/index.html ]; then
+            src=$(find . -name 'index.html' -not -path './node_modules/*' -not -path './.git/*' | head -n 1)
+            echo "copying ${src}"
+            cp "${src}" .output/public/index.html
+          fi
+          test -f .output/public/index.html
+          echo "---- .output/public ----"
+          ls -la .output/public
+
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
