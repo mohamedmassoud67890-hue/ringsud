@@ -77,6 +77,23 @@ export function watchPosts(onData: (posts: Post[]) => void, onError: (message: s
   );
 }
 
+export type PublicUser = { id: string; name: string };
+
+export function watchUsers(onData: (users: PublicUser[]) => void, onError: (message: string) => void) {
+  return onSnapshot(
+    collection(db(), "users"),
+    (snap) => {
+      onData(
+        snap.docs.map((d) => ({
+          id: d.id,
+          name: String(d.data().name ?? ""),
+        })),
+      );
+    },
+    (err) => onError(err.message),
+  );
+}
+
 export function watchUser(uid: string, onData: (user: { name: string } | null) => void, onError: (message: string) => void) {
   return onSnapshot(
     doc(db(), "users", uid),

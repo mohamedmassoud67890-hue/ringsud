@@ -3,6 +3,7 @@ import { signOut } from "firebase/auth";
 import { Home, LogOut, TrendingUp, User } from "lucide-react";
 import type { ReactNode } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { SearchBox } from "@/components/search-box";
 import { sidebarAds } from "@/lib/ads";
 import { firebaseReady } from "@/lib/firebase";
 import { useSession } from "@/lib/use-session";
@@ -99,6 +100,9 @@ export function Shell({ children }: { children: ReactNode }) {
         <aside className="hidden w-52 shrink-0 md:block">
           <nav className="sticky top-20 flex flex-col gap-1 text-sm">
             {side("/", "Accueil", Home)}
+            <div className="px-1 py-2">
+              <SearchBox />
+            </div>
             {user ? side("/profile", "Profil", User) : null}
             {user ? (
               <button type="button" onClick={logout} className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-ink">
@@ -116,7 +120,12 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </nav>
         </aside>
-        <main className="motion-page min-w-0 max-w-xl flex-1">{children}</main>
+        <main className="motion-page min-w-0 max-w-xl flex-1">
+          <div className="mb-4 md:hidden">
+            <SearchBox />
+          </div>
+          {children}
+        </main>
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="sticky top-20 flex flex-col gap-4">
             <div className="motion-card rounded-2xl border border-line bg-surface/80 p-4">
