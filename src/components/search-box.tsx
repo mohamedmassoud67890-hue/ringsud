@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { watchPosts, watchUsers, type Post, type PublicUser } from "@/lib/posts";
 
 function fold(value: string) {
@@ -39,6 +39,10 @@ export function SearchBox() {
     [],
   );
 
+  useEffect(() => {
+    if (expanded) inputRef.current?.focus();
+  }, [expanded]);
+
   const needle = fold(query);
   const results = useMemo(() => {
     if (needle.length < 2) return { people: [] as PublicUser[], messages: [] as Post[] };
@@ -64,20 +68,40 @@ export function SearchBox() {
 
   return (
     <div className="relative">
-      <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-3">
-        <Search className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-        <span className="sr-only">Rechercher</span>
-        <input
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setOpen(true);
-          }}
-          onFocus={() => setOpen(true)}
-          placeholder="Personne ou message"
-          className="w-full bg-transparent text-sm outline-none"
-        />
-      </label>
+      {expanded ? (
+        <label className="motion-card flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-3">
+          <Search className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+          <span className="sr-only">Rechercher</span>
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setOpen(true);
+            }}
+            onFocus={() => setOpen(true)}
+            onBlur={() => {
+              window.setTimeout(() => {
+                if (!query.trim()) {
+                  setExpanded(false);
+                  setOpen(false);
+                }
+              }, 180);
+            }}
+            placeholder="Personne ou message"
+            className="w-full bg-transparent text-sm outline-none"
+          />
+        </label>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          className="motion-press flex min-h-11 w-full items-center gap-3 rounded-lg px-2 text-ink"
+        >
+          <Search className="h-5 w-5" />
+          Recherche
+        </button>
+      )}
       {show ? (
         <div className="absolute z-20 mt-2 max-h-80 w-full min-w-64 overflow-auto rounded-2xl border border-line bg-surface p-2 shadow-lg">
           {!ready ? <p className="px-2 py-3 text-sm text-muted">Recherche…</p> : null}
@@ -92,6 +116,7 @@ export function SearchBox() {
               params={{ uid: person.id }}
               onClick={() => {
                 setOpen(false);
+                setExpanded(false);
                 setQuery("");
               }}
               className="block rounded-lg px-2 py-2 text-sm hover:bg-accent/10"
@@ -107,6 +132,7 @@ export function SearchBox() {
               params={{ postId: post.id }}
               onClick={() => {
                 setOpen(false);
+                setExpanded(false);
                 setQuery("");
               }}
               className="block rounded-lg px-2 py-2 hover:bg-accent/10"
