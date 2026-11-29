@@ -52,7 +52,11 @@ function PostPage() {
       <div className="flex flex-col gap-2">
         {comments.map((c) => (
           <div key={c.id} className="rounded-2xl border border-line bg-surface px-4 py-3">
-            <p className="text-sm font-medium">{c.authorName || "Auteur"}</p>
+            <p className="text-sm font-medium">
+              <Link to="/user/$uid" params={{ uid: c.authorId }} className="hover:text-accent">
+                {c.authorName || "Auteur"}
+              </Link>
+            </p>
             <p className="mt-1 whitespace-pre-wrap">{c.text}</p>
           </div>
         ))}

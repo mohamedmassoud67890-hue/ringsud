@@ -14,6 +14,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as PostPostIdRouteImport } from './routes/post.$postId'
+import { Route as UserUidRouteImport } from './routes/user.$uid'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const PostPostIdRoute = PostPostIdRouteImport.update({
   path: '/post/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UserUidRoute = UserUidRouteImport.update({
+  id: '/user/$uid',
+  path: '/user/$uid',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/post/$postId': typeof PostPostIdRoute
+  '/user/$uid': typeof UserUidRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/post/$postId': typeof PostPostIdRoute
+  '/user/$uid': typeof UserUidRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,14 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/post/$postId': typeof PostPostIdRoute
+  '/user/$uid': typeof UserUidRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/profile' | '/register' | '/post/$postId'
+  fullPaths: '/' | '/login' | '/profile' | '/register' | '/post/$postId' | '/user/$uid'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/profile' | '/register' | '/post/$postId'
-  id: '__root__' | '/' | '/login' | '/profile' | '/register' | '/post/$postId'
+  to: '/' | '/login' | '/profile' | '/register' | '/post/$postId' | '/user/$uid'
+  id: '__root__' | '/' | '/login' | '/profile' | '/register' | '/post/$postId' | '/user/$uid'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +86,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RegisterRoute: typeof RegisterRoute
   PostPostIdRoute: typeof PostPostIdRoute
+  UserUidRoute: typeof UserUidRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/user/$uid': {
+      id: '/user/$uid'
+      path: '/user/$uid'
+      fullPath: '/user/$uid'
+      preLoaderRoute: typeof UserUidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RegisterRoute: RegisterRoute,
   PostPostIdRoute: PostPostIdRoute,
+  UserUidRoute: UserUidRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -35,7 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const { user, ready } = useSession();
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const title = titles[path] ?? (path.startsWith("/post/") ? "Publication" : "");
+  const title = titles[path] ?? (path.startsWith("/post/") ? "Publication" : path.startsWith("/user/") ? "Profil" : "");
   const name = user?.displayName || "Auteur";
 
   async function logout() {

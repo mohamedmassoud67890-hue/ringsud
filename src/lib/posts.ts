@@ -77,6 +77,17 @@ export function watchPosts(onData: (posts: Post[]) => void, onError: (message: s
   );
 }
 
+export function watchUser(uid: string, onData: (user: { name: string } | null) => void, onError: (message: string) => void) {
+  return onSnapshot(
+    doc(db(), "users", uid),
+    (snap) => {
+      if (!snap.exists()) onData(null);
+      else onData({ name: String(snap.data().name ?? "") });
+    },
+    (err) => onError(err.message),
+  );
+}
+
 export function watchUserPosts(uid: string, onData: (posts: Post[]) => void, onError: (message: string) => void) {
   const q = query(collection(db(), "posts"), where("authorId", "==", uid));
   return onSnapshot(

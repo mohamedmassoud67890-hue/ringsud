@@ -63,7 +63,9 @@ export function PostCard({
       <div className="mb-3 flex items-center gap-3">
         <Avatar name={post.authorName || "Auteur"} />
         <p className="min-w-0 flex-1 truncate text-sm">
-          <span className="font-semibold">{post.authorName || "Auteur"}</span>
+          <Link to="/user/$uid" params={{ uid: post.authorId }} className="font-semibold hover:text-accent">
+            {post.authorName || "Auteur"}
+          </Link>
           <span className="text-muted"> - {when(post)}</span>
         </p>
         <MoreVertical className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
