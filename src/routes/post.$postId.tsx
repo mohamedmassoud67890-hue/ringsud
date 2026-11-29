@@ -27,11 +27,11 @@ function PostPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!user || busy || !text.trim()) return;
+    if (!user || busy || !text.trim() || !post) return;
     setBusy(true);
     setError("");
     try {
-      await addComment(postId, text, user.uid, user.displayName || "Auteur");
+      await addComment(postId, text, user.uid, user.displayName || "Auteur", post.authorId);
       setText("");
     } catch (err) {
       setError(explain(err, "Commentaire impossible"));

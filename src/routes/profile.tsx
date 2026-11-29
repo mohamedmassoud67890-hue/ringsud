@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Gem, MessageCircle, PenLine } from "lucide-react";
+import { Gem, PenLine, Sparkles } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { PostCard } from "@/components/post-card";
 import { Avatar, Shell } from "@/components/shell";
 import { explain } from "@/lib/errors";
-import { watchInteractedPosts, watchUserPosts, type InteractedPost, type Post } from "@/lib/posts";
+import { totalPoints, watchInteractedPosts, watchUserPosts, type InteractedPost, type Post } from "@/lib/posts";
 import { useSession } from "@/lib/use-session";
 
 export const Route = createFileRoute("/profile")({
@@ -59,7 +59,7 @@ function ProfilePage() {
   }, [uid]);
 
   const gemCount = activity.filter((row) => row.kinds.includes("gem")).length;
-  const commentCount = activity.filter((row) => row.kinds.includes("comment")).length;
+  const points = loaded ? totalPoints(posts) : 0;
   const name = user?.displayName || "Auteur";
 
   return (
@@ -87,9 +87,9 @@ function ProfilePage() {
                 <Stat icon={<PenLine className="mx-auto h-4 w-4" />} label="Messages" value={loaded ? posts.length : "…"} />
                 <Stat icon={<Gem className="mx-auto h-4 w-4" />} label="Gemmes" value={activityLoaded ? gemCount : "…"} />
                 <Stat
-                  icon={<MessageCircle className="mx-auto h-4 w-4" />}
-                  label="Commentaires"
-                  value={activityLoaded ? commentCount : "…"}
+                  icon={<Sparkles className="mx-auto h-4 w-4" />}
+                  label="Points"
+                  value={loaded ? points : "…"}
                 />
               </dl>
             </div>

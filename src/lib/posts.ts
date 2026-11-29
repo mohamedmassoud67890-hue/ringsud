@@ -27,6 +27,7 @@ export type Post = {
   gemBy: string[];
   views: number;
   comments: number;
+  outsideComments: number;
   createdAt: Timestamp | null;
 };
 
@@ -62,6 +63,7 @@ function asPost(id: string, data: Omit<Post, "id">): Post {
     gemBy: data.gemBy ?? [],
     views: data.views ?? 0,
     comments: data.comments ?? 0,
+    outsideComments: typeof data.outsideComments === "number" ? data.outsideComments : (data.comments ?? 0),
     createdAt: data.createdAt ?? null,
   };
 }
@@ -212,6 +214,7 @@ export async function publishPost(text: string, authorId: string, authorName: st
     gemBy: [],
     views: 0,
     comments: 0,
+    outsideComments: 0,
     createdAt: serverTimestamp(),
   });
 }
@@ -224,14 +227,21 @@ export async function toggleGem(post: Post, uid: string) {
   });
 }
 
-export async function countView(postId: string) {
+export async function countView(postId: string, viewerId: string | null, authorId: string) {
+  if (viewerId && viewerId === authorId) return;
   const key = `ringsud-view-${postId}`;
   if (sessionStorage.getItem(key)) return;
   await updateDoc(doc(db(), "posts", postId), { views: increment(1) });
   sessionStorage.setItem(key, "1");
 }
 
-export async function addComment(postId: string, text: string, authorId: string, authorName: string) {
+export async function addComment(
+  postId: string,
+  text: string,
+  authorId: string,
+  authorName: string,
+  postAuthorId: string,
+) {
   const clean = text.trim();
   if (!clean) throw new Error("Écrivez un commentaire");
   if (clean.length > 400) throw new Error("Le commentaire est trop long");
@@ -245,8 +255,20 @@ export async function addComment(postId: string, text: string, authorId: string,
     postId,
     createdAt: serverTimestamp(),
   });
-  batch.update(doc(store, "posts", postId), { comments: increment(1) });
+  batch.update(doc(store, "posts", postId), {
+    comments: increment(1),
+    ...(authorId !== postAuthorId ? { outsideComments: increment(1) } : {}),
+  });
   await batch.commit();
+}
+
+export function postPoints(post: Post) {
+  const gemsFromOthers = post.gemBy.filter((id) => id !== post.authorId).length;
+  return 3 + post.views + post.outsideComments * 3 + gemsFromOthers * 2;
+}
+
+export function totalPoints(posts: Post[]) {
+  return posts.reduce((sum, post) => sum + postPoints(post), 0);
 }
 
 export async function ensureUser(uid: string, name: string, email: string) {
