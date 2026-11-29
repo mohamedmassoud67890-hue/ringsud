@@ -57,7 +57,7 @@ function Home() {
       <p className="mb-5 text-sm text-muted">Publiez, et le monde lit votre message. Texte seulement.</p>
       {!ready ? null : user ? (
         open ? (
-        <form onSubmit={submit} className="mb-6 rounded-xl border border-line bg-surface p-4">
+        <form onSubmit={submit} className="motion-card mb-6 rounded-2xl border border-line bg-surface p-4">
           <label className="sr-only" htmlFor="composer">
             Votre message
           </label>
@@ -75,7 +75,7 @@ function Home() {
             <button
               type="submit"
               disabled={busy || !text.trim()}
-              className="min-h-11 rounded-lg bg-accent px-5 text-accent-ink disabled:opacity-50"
+              className="motion-press min-h-11 rounded-full bg-accent px-5 text-accent-ink disabled:opacity-50"
             >
               {busy ? "Publication…" : "Publier"}
             </button>
@@ -85,7 +85,7 @@ function Home() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="mb-6 flex min-h-11 w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 text-muted"
+            className="motion-press mb-6 flex min-h-11 w-full items-center gap-3 rounded-2xl border border-line bg-surface px-4 text-muted shadow-sm"
           >
             <PenLine className="h-5 w-5" />
             Publier un message

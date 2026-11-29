@@ -59,7 +59,7 @@ export function PostCard({
   }
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-5">
+    <article className="motion-card rounded-2xl border border-line bg-surface p-5">
       <div className="mb-3 flex items-center gap-3">
         <Avatar name={post.authorName || "Auteur"} />
         <p className="min-w-0 flex-1 truncate text-sm">
@@ -75,7 +75,7 @@ export function PostCard({
           disabled={!uid || pending}
           onClick={gem}
           aria-pressed={liked}
-          className={`inline-flex min-h-11 items-center gap-2 text-accent ${liked ? "font-semibold" : ""} disabled:opacity-50`}
+          className={`motion-press inline-flex min-h-11 items-center gap-2 text-accent ${liked ? "gem-live font-semibold text-teal" : ""} disabled:opacity-50`}
         >
           <Gem className="h-5 w-5" fill={liked ? "currentColor" : "none"} />
           {post.gems > 0 ? post.gems : "Gemme"}

@@ -93,7 +93,7 @@ function RegisterPage() {
           />
         </label>
         {error ? <p className="text-sm text-accent">{error}</p> : null}
-        <button type="submit" disabled={busy} className="mt-2 min-h-11 rounded-full bg-accent text-accent-ink disabled:opacity-50">
+        <button type="submit" disabled={busy} className="motion-press mt-2 min-h-11 rounded-full bg-accent text-accent-ink disabled:opacity-50">
           {busy ? "Création…" : "Créer le compte"}
         </button>
       </form>

@@ -55,7 +55,7 @@ function LoginPage() {
         <Field label="E-mail" type="email" autoComplete="email" value={email} onChange={setEmail} />
         <Field label="Mot de passe" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
         {error ? <p className="text-sm text-accent">{error}</p> : null}
-        <button type="submit" disabled={busy} className="mt-2 min-h-11 rounded-full bg-accent text-accent-ink disabled:opacity-50">
+        <button type="submit" disabled={busy} className="motion-press mt-2 min-h-11 rounded-full bg-accent text-accent-ink disabled:opacity-50">
           {busy ? "Connexion…" : "Entrer"}
         </button>
       </form>

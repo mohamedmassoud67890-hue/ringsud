@@ -76,7 +76,7 @@ function ProfilePage() {
       ) : (
         <>
           <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
-            <div className="h-28 bg-[linear-gradient(120deg,#0078D4_0%,#0B3A66_55%,#1F2328_100%)]" />
+            <div className="h-28 bg-[linear-gradient(120deg,#c4512c_0%,#1f6f6a_58%,#1c1915_100%)]" />
             <div className="px-5 pb-5">
               <div className="-mt-10 mb-3 inline-flex rounded-full border-4 border-surface bg-surface">
                 <Avatar name={name} size="h-20 w-20 text-2xl" />

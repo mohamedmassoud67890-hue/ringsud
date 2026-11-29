@@ -57,7 +57,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-line bg-surface">
+      <header className="sticky top-0 z-10 border-b border-line/80 bg-surface/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <div className="flex min-w-0 items-center gap-4">
             <Link to="/" className="text-2xl font-bold tracking-tight">
@@ -87,7 +87,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <Link to="/login" className="inline-flex min-h-11 items-center px-2 text-muted">
                   Connexion
                 </Link>
-                <Link to="/register" className="inline-flex min-h-11 items-center rounded-lg bg-accent px-3 text-accent-ink">
+                <Link to="/register" className="motion-press inline-flex min-h-11 items-center rounded-full bg-accent px-3 text-accent-ink">
                   Inscription
                 </Link>
               </>
@@ -116,10 +116,10 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </nav>
         </aside>
-        <main className="min-w-0 max-w-xl flex-1">{children}</main>
+        <main className="motion-page min-w-0 max-w-xl flex-1">{children}</main>
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="sticky top-20 flex flex-col gap-4">
-            <div className="rounded-xl border border-line bg-surface/60 p-4">
+            <div className="motion-card rounded-2xl border border-line bg-surface/80 p-4">
               <p className="mb-3 font-bold text-ink">Membres Populaires</p>
               <div className="flex flex-col gap-3">
                 {["Amina F.", "Thomas L.", "Chloe R."].map((m) => (
